@@ -1,0 +1,60 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/menu.html",
+      "destination": "/menu/",
+      "permanent": true
+    },
+    {
+      "source": "/menu/index.html",
+      "destination": "/menu/",
+      "permanent": true
+    },
+    {
+      "source": "/restaurant.html",
+      "destination": "/restaurant/",
+      "permanent": true
+    },
+    {
+      "source": "/restaurant/index.html",
+      "destination": "/restaurant/",
+      "permanent": true
+    },
+    {
+      "source": "/evenements.html",
+      "destination": "/evenements/",
+      "permanent": true
+    },
+    {
+      "source": "/evenements/index.html",
+      "destination": "/evenements/",
+      "permanent": true
+    },
+    {
+      "source": "/galerie.html",
+      "destination": "/galerie/",
+      "permanent": true
+    },
+    {
+      "source": "/galerie/index.html",
+      "destination": "/galerie/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/index.html",
+      "destination": "/contact/",
+      "permanent": true
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coin-de-bouffe.vercel.app/sitemap.xml

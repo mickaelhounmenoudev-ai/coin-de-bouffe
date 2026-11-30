@@ -138,7 +138,7 @@ if (boutonsChoix.length > 0) {
   barre.innerHTML =
     '<p class="barre-commande__texte" aria-live="polite"></p>' +
     '<button class="barre-commande__vider" type="button">Tout retirer</button>' +
-    '<a class="bouton bouton--petit" href="contact.html?mode=commande#formulaire">Commander' +
+    '<a class="bouton bouton--petit" href="/contact/?mode=commande#formulaire">Commander' +
     '<span class="bouton__fleche" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
   document.body.appendChild(barre);
 
