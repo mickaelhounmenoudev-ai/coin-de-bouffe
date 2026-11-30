@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Événements | Coin de Bouffe</title>
+  <meta name="description" content="Anniversaires, réceptions, repas d'entreprise : organisez votre événement chez Coin de Bouffe, à Zogbadjè (Abomey-Calavi).">
+  <link rel="icon" href="images/logo/favicon_coin_de_bouffe.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="entete">
+    <div class="conteneur entete__barre">
+      <button class="burger" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu">
+        <svg class="burger__barres" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="burger__croix" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <a class="entete__logo" href="index.html" aria-label="Coin de Bouffe, accueil">
+        <img src="images/logo/logo-cdb.webp" alt="Logo Coin de Bouffe" width="74" height="72">
+      </a>
+
+      <nav class="navigation" id="navigation" aria-label="Navigation principale">
+        <ul class="navigation__liste">
+          <li><a class="navigation__lien" href="index.html">Accueil</a></li>
+          <li><a class="navigation__lien" href="menu.html">Menu</a></li>
+          <li><a class="navigation__lien" href="restaurant.html">Le Restaurant</a></li>
+          <li><a class="navigation__lien" href="evenements.html" aria-current="page">Événements</a></li>
+          <li><a class="navigation__lien" href="galerie.html">Galerie</a></li>
+          <li><a class="navigation__lien" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="bouton bouton--petit entete__reserver" href="contact.html#formulaire">Réserver
+        <span class="bouton__fleche" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== CONTENU DE LA PAGE ===== -->
+  <main id="contenu">
+
+    <section class="page-entete">
+      <div class="conteneur page-entete__grille">
+        <div class="page-entete__texte">
+          <p class="etiquette">Événements</p>
+          <h1 class="titre-page">Vos événements chez Coin de Bouffe</h1>
+          <p class="chapeau">Anniversaires, célébrations, réceptions, repas d'entreprise : organisez votre événement dans un cadre calme et décontracté, à Zogbadjè.</p>
+        </div>
+        <div class="page-entete__image">
+          <img src="images/ambiance/hero-evenements.webp" alt="Tables dressées pour un événement" width="1200" height="960" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- Tout ce qui suit repose sur l'image de fond fixe -->
+    <div class="fond-fixe">
+
+      <!-- ===== TYPES D'ÉVÉNEMENTS ===== -->
+      <section class="section section--haut-reduit" aria-labelledby="titre-types">
+        <div class="conteneur">
+          <div class="entete-section">
+            <div>
+              <p class="etiquette">Pour quelles occasions</p>
+              <h2 class="titre-section" id="titre-types">Un cadre pour chaque occasion</h2>
+            </div>
+          </div>
+          <div class="grille-3">
+            <div class="avantage">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.3L20 10l-5.8 1.7L12 17l-2.2-5.3L4 10l5.8-1.7z"/><path d="M19 17v4M17 19h4"/></svg>
+              <h3>Anniversaires et célébrations</h3>
+              <p>Fêtez un anniversaire ou une célébration entre amis et en famille, autour de bons plats.</p>
+            </div>
+            <div class="avantage">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5M14.5 14.8c.8-.3 1.6-.4 2.5-.4 2.5 0 4.5 1.8 4.5 4.6"/></svg>
+              <h3>Réceptions et événements privés</h3>
+              <p>Réceptions, événements privés : parlez-nous de votre projet et de vos invités.</p>
+            </div>
+            <div class="avantage">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>
+              <h3>Repas professionnels</h3>
+              <p>Déjeuners professionnels, repas d'entreprise, rencontres d'associations ou d'équipes, avec un service de réservation pour les groupes.</p>
+            </div>
+          </div>
+          <div class="grille-3 marge-haut-24">
+            <img class="photo" src="images/ambiance/galerie-04-anniversaire.webp" alt="Table décorée pour un anniversaire" width="1200" height="800" loading="lazy" decoding="async">
+            <img class="photo" src="images/ambiance/galerie-17-repas-equipe.webp" alt="Repas d'équipe autour d'une table" width="1200" height="800" loading="lazy" decoding="async">
+            <img class="photo" src="images/ambiance/galerie-18-reception.webp" alt="Tables dressées pour une réception" width="1200" height="800" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CE QU'IL FAUT SAVOIR ===== -->
+      <section class="section section--grise" aria-labelledby="titre-proposons">
+        <div class="conteneur">
+          <div class="entete-section">
+            <div>
+              <p class="etiquette">Organiser votre événement</p>
+              <h2 class="titre-section" id="titre-proposons">Ce qu'il faut savoir</h2>
+            </div>
+          </div>
+          <div class="grille-3">
+            <div class="avantage">
+              
+              <h3>Un cadre adapté</h3>
+              <p>Un cadre calme et décontracté, pour que chacun profite pleinement de la rencontre.</p>
+            </div>
+            <div class="avantage">
+              
+              <h3>Des possibilités de personnalisation</h3>
+              <p>Parlez-nous de votre événement : nous voyons ensemble ce qu'il est possible de faire.</p>
+            </div>
+            <div class="avantage">
+              
+              <h3>Capacité, formules et tarifs</h3>
+              <p>La capacité d'accueil, les formules et les tarifs sont communiqués sur demande, selon votre événement.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== COMMENT FAIRE VOTRE DEMANDE ===== -->
+      <section class="section" aria-labelledby="titre-etapes">
+        <div class="conteneur">
+          <div class="entete-section">
+            <div>
+              <p class="etiquette">En pratique</p>
+              <h2 class="titre-section" id="titre-etapes">Comment faire votre demande</h2>
+            </div>
+          </div>
+          <div class="grille-3">
+            <div class="etape">
+              <span class="etape__numero" aria-hidden="true">1</span>
+              <h3>Envoyez votre demande</h3>
+              <p>Remplissez le formulaire de réservation : objet de l'événement, date, durée et message complémentaire.</p>
+            </div>
+            <div class="etape">
+              <span class="etape__numero" aria-hidden="true">2</span>
+              <h3>Nous vous rappelons</h3>
+              <p>Nous vous appelons au numéro indiqué pour confirmer votre réservation.</p>
+            </div>
+            <div class="etape">
+              <span class="etape__numero" aria-hidden="true">3</span>
+              <h3>Nous fixons les détails</h3>
+              <p>Nous discutons ensemble des modalités de votre événement.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="conteneur">
+          <div class="bandeau bandeau--evenements sombre">
+            <div>
+              <h2 class="bandeau__titre">Parlons de votre événement</h2>
+              <p class="bandeau__texte">Envoyez-nous votre demande en quelques lignes. Vous pouvez aussi nous appeler au <a href="tel:+2290157219312">+229 01 57 21 93 12</a>.</p>
+            </div>
+            <a class="bouton" href="contact.html#formulaire">Organiser mon événement
+              <span class="bouton__fleche" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied sombre">
+    <div class="conteneur">
+      <div class="pied__grille">
+        <div>
+          <a class="pied__logo" href="index.html" aria-label="Coin de Bouffe, accueil">
+            <img src="images/logo/logo-cdb.webp" alt="Logo Coin de Bouffe" width="120" height="116">
+          </a>
+          <p class="pied__texte">Cuisine africaine, européenne et grillades à Zogbadjè, Abomey-Calavi.</p>
+        </div>
+
+        <nav aria-label="Navigation du pied de page">
+          <h2 class="pied__titre">Navigation</h2>
+          <ul class="pied__liste">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="restaurant.html">Le Restaurant</a></li>
+          <li><a href="evenements.html">Événements</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="pied__titre">Horaires</h2>
+          <ul class="pied__liste">
+            <li>Lundi au dimanche</li>
+            <li>10h – 00h</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="pied__titre">Contact</h2>
+          <ul class="pied__liste">
+            <li><a href="tel:+2290157219312">+229 01 57 21 93 12</a></li>
+            <li>Zogbadjè, Abomey-Calavi</li>
+            <li>Près du C.S Quartier Latin E.M</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pied__legal">
+        <span>© <span data-annee>2026</span> Coin de Bouffe. Tous droits réservés.</span>
+        <span>Développé par <a href="https://www.facebook.com/profile.php?id=61595408524049" target="_blank" rel="noopener noreferrer">Mickaël HOUNMENOU</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

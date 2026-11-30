@@ -1,0 +1,2062 @@
+/* ==========================================================
+   COIN DE BOUFFE - style.css
+   Fondations, composants, pages et animations
+   ========================================================== */
+
+
+/* ---------- 1. VARIABLES (couleurs, polices, tailles) ---------- */
+:root {
+  /* Couleurs de la marque */
+  --orange: #F24E0A;           /* logo, accents, éléments décoratifs */
+  --orange-bouton: #D13D08;    /* fond des boutons (texte blanc dessus) */
+  --orange-texte: #C23907;     /* petits textes orange (étiquettes) : lisible même sur fond gris pâle */
+  --noir: #111111;
+  --gris: #BFC1C3;
+  --gris-pale: #F6F6F6;
+  --blanc: #FFFFFF;
+
+  /* Couleurs de texte */
+  --texte: #111111;
+  --texte-doux: #444444;
+  --texte-leger: #555555;
+  --bordure: #E4E4E4;
+  --bordure-champ: #8A8D90;    /* contour des champs de formulaire (assez contrasté) */
+  --erreur: #B3261E;           /* messages d'erreur */
+  --texte-clair: #D6D6D6;      /* texte sur fond noir */
+  --filet-sombre: #3A3A3A;     /* trait de séparation sur fond noir */
+
+  /* Polices */
+  --police-titres: 'Poppins', system-ui, sans-serif;
+  --police-texte: 'Nunito Sans', system-ui, sans-serif;
+
+  /* Mise en page */
+  --largeur-max: 1200px;
+  --marge-page: 32px;
+  --espace-section: 104px;
+
+  /* Arrondis et ombre */
+  --rayon-carte: 28px;
+  --rayon-image: 20px;
+  --rayon-pilule: 999px;
+  --ombre-douce: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+  /* Dégradé posé sur l'image du hero (blanc vers orange) : change ces deux valeurs pour l'ajuster */
+  --voile-hero-debut: rgba(255, 255, 255, 0.45);
+  --voile-hero-fin: rgba(242, 78, 10, 0.55);
+
+  /* Voile blanc posé sur l'image de fond fixe : plus la valeur est basse, plus l'image se voit */
+  --voile-fond: rgba(255, 255, 255, 0.72);
+  --voile-section-grise: rgba(246, 246, 246, 0.55);
+
+  /* Voile sombre posé sur l'image des bandeaux d'action (garde le texte blanc lisible) */
+  --voile-cta-debut: rgba(17, 17, 17, 0.82);
+  --voile-cta-fin: rgba(17, 17, 17, 0.70);
+
+  /* Hauteur de l'en-tête (sert aussi à placer la barre collante de la page Menu) */
+  --hauteur-entete: 92px;
+}
+
+@media (max-width: 960px) {
+  :root { --espace-section: 72px; }
+}
+
+@media (max-width: 560px) {
+  :root { --marge-page: 20px; --hauteur-entete: 76px; }
+}
+
+
+/* ---------- 2. REMISE À ZÉRO ET BASE ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;   /* évite que l'en-tête cache la cible d'un lien */
+}
+
+body {
+  margin: 0;
+  background: var(--blanc);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 1.0625rem;        /* 17 px */
+  line-height: 1.6;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+[hidden] {
+  display: none !important;    /* un élément avec l'attribut hidden doit toujours rester caché */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+
+/* ---------- 3. TYPOGRAPHIE ---------- */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--police-titres);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+.titre-hero {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.titre-section {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+}
+
+.etiquette {
+  font-family: var(--police-titres);
+  font-size: 0.8125rem;        /* 13 px */
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange-texte);
+}
+
+.chapeau {
+  max-width: 520px;
+  font-size: 1.1875rem;        /* 19 px */
+  color: var(--texte-doux);
+}
+
+.accent {
+  color: var(--orange);        /* mot mis en valeur dans un grand titre */
+}
+
+
+/* ---------- 4. MISE EN PAGE ---------- */
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 var(--marge-page);
+}
+
+.section {
+  padding: var(--espace-section) 0;
+}
+
+.section--grise {
+  background: var(--voile-section-grise);
+}
+
+/* Image de fond fixe : une couche collée à l'écran, placée derrière le contenu.
+   L'en-tête, le hero et le pied de page ont un fond plein, ils la recouvrent.
+   (Cette méthode fonctionne aussi sur iPhone, contrairement à background-attachment: fixed.) */
+.fond-fixe::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--voile-fond), var(--voile-fond)),
+    url('../images/ambiance/fond.webp') center / cover no-repeat,
+    #EFE5DA;
+}
+
+.entete-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.entete-section .titre-section {
+  margin-top: 12px;
+}
+
+/* Grilles : 4 colonnes, puis 2, puis 1 selon la largeur de l'écran */
+.grille-2,
+.grille-3,
+.grille-4 {
+  display: grid;
+  gap: 24px;
+}
+
+.grille-2 { grid-template-columns: repeat(2, 1fr); gap: 72px; align-items: center; }
+.grille-3 { grid-template-columns: repeat(3, 1fr); }
+.grille-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 960px) {
+  .grille-2 { grid-template-columns: 1fr; gap: 40px; }
+  .grille-3 { grid-template-columns: 1fr; }
+  .grille-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .grille-4 { grid-template-columns: 1fr; }
+}
+
+
+/* ---------- 5. BOUTONS ---------- */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 9px 0 26px;
+  border: 2px solid var(--orange-bouton);
+  border-radius: var(--rayon-pilule);
+  background: var(--orange-bouton);
+  color: var(--blanc);
+  font-family: var(--police-titres);
+  font-size: 0.9375rem;        /* 15 px */
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.bouton:hover {
+  color: var(--blanc);         /* le texte reste blanc au survol */
+  transform: translateY(-2px);
+}
+
+.bouton__fleche {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--blanc);
+  color: var(--orange-bouton);
+}
+
+/* Variante : bouton contour, sans flèche */
+.bouton--contour {
+  padding: 0 26px;
+  background: var(--blanc);
+  border-color: var(--noir);
+  color: var(--noir);
+}
+
+.bouton--contour:hover {
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+/* Variante : bouton plus petit (en-tête, titres de section) */
+.bouton--petit {
+  min-height: 46px;
+}
+
+.bouton--petit:not(.bouton--contour) {
+  padding: 0 7px 0 24px;
+}
+
+.bouton--petit .bouton__fleche {
+  width: 32px;
+  height: 32px;
+}
+
+
+/* ---------- 6. ACCESSIBILITÉ ---------- */
+:focus-visible {
+  outline: 3px solid var(--noir);
+  outline-offset: 3px;
+}
+
+/* Sur fond noir (bandeau de réservation, pied de page), le contour devient blanc */
+.sombre :focus-visible {
+  outline-color: var(--blanc);
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Lien invisible qui apparaît au clavier : permet de sauter la navigation */
+.lien-evitement {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: var(--rayon-pilule);
+  background: var(--noir);
+  color: var(--blanc);
+  font-family: var(--police-titres);
+  font-weight: 600;
+}
+
+.lien-evitement:focus {
+  top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bouton { transition: none; }
+  .bouton:hover { transform: none; }
+}
+
+
+/* ---------- 7. EN-TÊTE ET NAVIGATION ---------- */
+.entete {
+  position: sticky;            /* reste collé en haut de l'écran au défilement */
+  top: 0;
+  z-index: 50;
+  background: var(--blanc);
+  box-shadow: 0 1px 0 var(--bordure);
+}
+
+.entete__barre {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: var(--hauteur-entete);
+}
+
+.entete__logo img {
+  width: 74px;
+  height: 72px;
+}
+
+.navigation {
+  margin-left: auto;           /* pousse la navigation vers la droite */
+}
+
+.navigation__liste {
+  display: flex;
+  gap: 36px;
+}
+
+.navigation__lien {
+  display: inline-block;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  font-family: var(--police-titres);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.navigation__lien:hover {
+  color: var(--orange-texte);
+}
+
+.navigation__lien[aria-current="page"] {
+  border-bottom-color: var(--orange);   /* page en cours */
+}
+
+/* Bouton du menu mobile (caché sur ordinateur) */
+.burger {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gris);
+  border-radius: 50%;
+  background: var(--blanc);
+  color: var(--noir);
+  cursor: pointer;
+}
+
+.burger__croix {
+  display: none;
+}
+
+.burger[aria-expanded="true"] .burger__barres {
+  display: none;
+}
+
+.burger[aria-expanded="true"] .burger__croix {
+  display: block;
+}
+
+@media (max-width: 960px) {
+  /* Mobile : menu à gauche, logo au milieu, bouton Réserver à droite */
+  .entete__barre {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .burger {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .entete__logo {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .entete__reserver {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-left: 0;
+    padding: 8px var(--marge-page) 20px;
+    background: var(--blanc);
+    border-top: 1px solid var(--bordure);
+    box-shadow: var(--ombre-douce);
+  }
+
+  .navigation.est-ouverte {
+    display: block;
+  }
+
+  .navigation__liste {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .navigation__lien {
+    display: block;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--bordure);
+  }
+
+  .navigation__lien[aria-current="page"] {
+    border-bottom-color: var(--bordure);
+    color: var(--orange-texte);
+  }
+}
+
+@media (max-width: 560px) {
+  .entete__barre {
+    gap: 8px;
+  }
+
+  .entete__logo img {
+    width: 60px;
+    height: 58px;
+  }
+
+  /* Bouton Réserver compact : texte seul, sans le rond à flèche */
+  .entete .bouton--petit.entete__reserver {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 0.875rem;
+  }
+
+  .entete__reserver .bouton__fleche {
+    display: none;
+  }
+}
+
+
+/* ---------- 8. PIED DE PAGE ---------- */
+.pied {
+  padding: 80px 0 32px;
+  background: var(--noir);
+  color: var(--texte-clair);
+}
+
+.pied__grille {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+.pied__logo {
+  display: inline-block;
+  padding: 10px;
+  border-radius: 24px;
+  background: var(--blanc);
+}
+
+.pied__logo img {
+  width: 120px;
+  height: auto;
+}
+
+.pied__texte {
+  max-width: 260px;
+  margin-top: 18px;
+  font-size: 0.9375rem;
+}
+
+.pied__titre {
+  margin-bottom: 16px;
+  font-size: 0.9375rem;
+  color: var(--blanc);
+}
+
+.pied__liste {
+  display: grid;
+  gap: 10px;
+  font-size: 0.9375rem;
+}
+
+.pied a:hover {
+  color: var(--orange);
+}
+
+.pied__liste a {
+  display: inline-block;
+  padding: 4px 0;               /* zone de toucher plus confortable */
+}
+
+.pied__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--filet-sombre);
+  font-size: 0.8125rem;
+  color: var(--gris);
+}
+
+.pied__legal a {
+  color: var(--blanc);
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .pied__grille { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .pied__grille { grid-template-columns: 1fr; }
+}
+
+
+/* ---------- 9. PAGE D'ACCUEIL ---------- */
+.etiquette + .titre-section {
+  margin-top: 12px;
+}
+
+.entete-section .chapeau {
+  margin-top: 14px;
+}
+
+/* --- Hero --- */
+.hero {
+  padding: 40px 0 96px;
+  background: var(--blanc);
+}
+
+.hero__grille {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero .titre-hero {
+  margin: 16px 0 20px;
+}
+
+.hero .chapeau {
+  margin-bottom: 32px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hero__visuel {
+  position: relative;
+}
+
+.hero__image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: 200px 40px 200px 40px;
+  background: #EFE5DA;
+}
+
+.hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Dégradé blanc vers orange posé sur l'image */
+.hero__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--voile-hero-debut), var(--voile-hero-fin));
+}
+
+.carte-info {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--blanc);
+  box-shadow: var(--ombre-douce);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.carte-info svg {
+  flex: none;
+  color: var(--orange-bouton);
+}
+
+.carte-info strong {
+  display: block;
+  font-family: var(--police-titres);
+  font-size: 0.9375rem;
+}
+
+.carte-info--bas {
+  left: -28px;
+  bottom: 48px;
+}
+
+.carte-info--haut {
+  right: -28px;
+  top: 40px;
+}
+
+/* --- Spécialités --- */
+.carte-plat {
+  padding: 14px 14px 22px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+}
+
+.carte-plat__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--rayon-image);
+}
+
+.carte-plat__titre {
+  margin: 18px 10px 4px;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.carte-plat__type {
+  margin: 0 10px;
+  font-size: 0.9375rem;
+  color: var(--texte-leger);
+}
+
+.carte-plat__prix {
+  margin: 12px 10px 0;
+  font-family: var(--police-titres);
+  font-weight: 600;
+  color: var(--orange-texte);
+}
+
+/* --- Présentation --- */
+.presentation__texte p {
+  margin-top: 14px;
+  color: var(--texte-doux);
+}
+
+.presentation__texte .titre-section {
+  margin-bottom: 8px;
+}
+
+.presentation__image {
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  border-radius: 40px 200px 40px 200px;
+}
+
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 36px;
+}
+
+.pastille {
+  padding: 8px 18px;
+  border: 1.5px solid var(--gris);
+  border-radius: var(--rayon-pilule);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* --- Pourquoi nous choisir --- */
+.avantage {
+  padding: 36px 32px;
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+}
+
+.avantage svg {
+  color: var(--orange);
+}
+
+.avantage h3 {
+  margin: 20px 0 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.avantage p {
+  font-size: 1rem;
+  color: var(--texte-doux);
+}
+
+/* --- Aperçu de la galerie --- */
+.galerie-apercu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 230px;
+  gap: 20px;
+}
+
+.galerie-apercu img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--rayon-carte);
+}
+
+.galerie-apercu__grande {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* --- Témoignages --- */
+.temoignage {
+  margin: 0;
+  padding: 32px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+}
+
+.temoignage blockquote {
+  margin: 0 0 24px;
+  color: var(--texte-leger);
+}
+
+.temoignage__nom {
+  display: block;
+  font-family: var(--police-titres);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.temoignage__info {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--texte-leger);
+}
+
+/* --- Bandeau de réservation --- */
+.bandeau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 72px 56px;
+  border-radius: 40px;
+  background:
+    linear-gradient(100deg, var(--voile-cta-debut), var(--voile-cta-fin)),
+    var(--image-cta, none) center / cover no-repeat,
+    var(--noir);
+  color: var(--blanc);
+}
+
+/* Image de fond de chaque bandeau (une par page) */
+.bandeau--accueil { --image-cta: url('../images/ambiance/cta-accueil.webp'); }
+.bandeau--menu { --image-cta: url('../images/ambiance/cta-menu.webp'); }
+.bandeau--restaurant { --image-cta: url('../images/ambiance/cta-restaurant.webp'); }
+.bandeau--evenements { --image-cta: url('../images/ambiance/cta-evenements.webp'); }
+.bandeau--galerie { --image-cta: url('../images/ambiance/cta-galerie.webp'); }
+
+.bandeau__titre {
+  margin-bottom: 12px;
+  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+}
+
+.bandeau__texte {
+  max-width: 520px;
+  color: var(--texte-clair);
+}
+
+/* --- Accueil : adaptation aux écrans moyens et petits --- */
+/* Écrans moyens : les cartes du hero débordent un peu moins, pour rester à l'écran */
+@media (max-width: 1100px) {
+  .carte-info--bas { left: -16px; }
+  .carte-info--haut { right: -16px; }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    padding-bottom: 72px;
+  }
+
+  .hero__grille {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hero__visuel {
+    width: 100%;             /* le texte vient d'abord, puis l'image et ses cartes */
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .presentation__image {
+    border-radius: var(--rayon-carte);   /* même arrondi que les images de la galerie */
+  }
+
+  .carte-info--bas { left: 16px; }
+  .carte-info--haut { right: 16px; }
+
+  .galerie-apercu {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 200px;
+    gap: 16px;
+  }
+
+  .galerie-apercu__grande {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .bandeau {
+    padding: 48px 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Les deux cartes d'information passent sous l'image */
+  .carte-info {
+    position: static;
+    margin-top: 12px;
+  }
+}
+
+
+/* ---------- 10. PAGES INTÉRIEURES ET PAGE MENU ---------- */
+.page-entete {
+  padding: 40px 0 72px;
+  background: var(--blanc);
+}
+
+/* Même construction que le hero de l'accueil : texte à gauche, image à droite (sans les cartes) */
+.page-entete__grille {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.page-entete__image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  border-radius: 160px 32px 160px 32px;
+  background: #EFE5DA;
+}
+
+.page-entete__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-entete__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--voile-hero-debut), var(--voile-hero-fin));
+}
+
+@media (max-width: 960px) {
+  .page-entete {
+    padding-bottom: 56px;
+  }
+
+  .page-entete__grille {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Sur mobile, le texte vient d'abord, puis l'image */
+  .page-entete__image {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    border-radius: 120px 28px 120px 28px;
+  }
+}
+
+.titre-page {
+  margin: 12px 0 16px;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.page-entete .chapeau {
+  max-width: 640px;
+}
+
+.section--haut-reduit {
+  padding-top: 56px;
+}
+
+/* Pastilles qui sont des liens (navigation entre les catégories) */
+.pastilles--navigation {
+  margin: 32px 0 0;
+}
+
+.pastille--lien {
+  display: inline-block;
+}
+
+.pastille--lien:hover {
+  border-color: var(--orange-bouton);
+  color: var(--orange-texte);
+}
+
+/* --- La carte du restaurant --- */
+.carte-menu {
+  column-count: 2;
+  column-gap: 24px;
+}
+
+.carte-categorie {
+  break-inside: avoid;
+  margin-bottom: 24px;
+  padding: 32px 32px 28px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+}
+
+.carte-categorie__titre {
+  margin-bottom: 22px;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.carte-categorie__titre::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: var(--orange);
+}
+
+.carte-liste {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.carte-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+}
+
+/* Le nom du plat, suivi d'une ligne de points jusqu'au prix */
+.carte-ligne dt {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  font-weight: 600;
+}
+
+.carte-ligne dt::after {
+  content: "";
+  flex: 1;
+  min-width: 16px;
+  margin-left: 12px;
+  border-bottom: 2px dotted var(--gris);
+  transform: translateY(-4px);
+}
+
+.carte-ligne dd {
+  margin: 0 0 0 auto;
+  font-family: var(--police-titres);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--orange-texte);
+}
+
+.carte-suite {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bordure);
+  font-size: 0.9375rem;
+  color: var(--texte-doux);
+}
+
+.carte-categorie__texte {
+  color: var(--texte-doux);
+}
+
+@media (max-width: 960px) {
+  .carte-menu {
+    column-count: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .carte-categorie {
+    padding: 24px 20px;
+  }
+
+  /* Prix un peu plus compacts pour tenir sur la même ligne que le nom du plat */
+  .carte-ligne {
+    column-gap: 8px;
+  }
+
+  .carte-ligne dt::after {
+    min-width: 12px;
+    margin-left: 8px;
+  }
+
+  .carte-ligne dd {
+    font-size: 0.8125rem;
+  }
+}
+
+
+/* ---------- 11. PAGES LE RESTAURANT, ÉVÉNEMENTS ET GALERIE ---------- */
+.photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--rayon-carte);
+}
+
+/* Deux photos côte à côte, la seconde légèrement décalée vers le bas */
+.duo-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.duo-photos .photo {
+  aspect-ratio: 1 / 1;
+}
+
+.duo-photos .photo:nth-child(2) {
+  margin-top: 40px;
+}
+
+/* Sur ordinateur, ce bloc passe à gauche du texte (le texte reste d'abord dans le code) */
+.grille-2__visuel--gauche {
+  order: -1;
+}
+
+/* Petits espaces au-dessus d'un bloc */
+.marge-haut-24 { margin-top: 24px; }
+.marge-haut-28 { margin-top: 28px; }
+.marge-haut-56 { margin-top: 56px; }
+
+/* Étapes numérotées (page Événements) */
+.etape {
+  padding: 32px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+}
+
+.etape__numero {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--police-titres);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--orange);
+}
+
+.etape h3 {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.etape p {
+  color: var(--texte-doux);
+}
+
+.bandeau__texte a {
+  color: var(--blanc);
+  text-decoration: underline;
+}
+
+/* Boutons de filtre de la galerie (même apparence que les pastilles) */
+.pastille--bouton {
+  background: var(--blanc);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.pastille--bouton:hover {
+  border-color: var(--orange-bouton);
+  color: var(--orange-texte);
+}
+
+.pastille--bouton[aria-pressed="true"] {
+  border-color: var(--noir);
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+/* Grille des photos de la galerie */
+.galerie-grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.galerie-photo {
+  margin: 0;
+}
+
+.galerie-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--rayon-carte);
+}
+
+@media (max-width: 960px) {
+  .grille-2__visuel--gauche {
+    order: 0;
+  }
+
+  .galerie-grille {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .galerie-grille {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .galerie-photo img {
+    border-radius: 20px;
+  }
+
+  .duo-photos {
+    gap: 12px;
+  }
+}
+
+
+/* ---------- 12. PAGE CONTACT ET FORMULAIRE ---------- */
+.contact-grille {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.formulaire {
+  display: grid;
+  gap: 22px;
+  padding: 40px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+}
+
+.formulaire__titre {
+  font-size: 1.5rem;
+}
+
+.formulaire__noscript {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--gris-pale);
+}
+
+.formulaire__noscript a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Choix Réserver / Commander */
+.formulaire__type {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.formulaire__type legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-family: var(--police-titres);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.choix-type {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px;
+  border: 1.5px solid var(--bordure-champ);
+  border-radius: var(--rayon-pilule);
+}
+
+.choix-type label {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  border-radius: var(--rayon-pilule);
+  font-family: var(--police-titres);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choix-type input:checked + label {
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+.choix-type input:focus-visible + label {
+  outline: 3px solid var(--noir);
+  outline-offset: 3px;
+}
+
+.formulaire__note {
+  font-size: 0.875rem;
+  color: var(--texte-leger);
+}
+
+.formulaire__groupe {
+  display: grid;
+  gap: 22px;
+}
+
+.formulaire__livraison {
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--gris-pale);
+  font-size: 0.9375rem;
+  color: var(--texte-doux);
+}
+
+/* Un champ : étiquette, aide, zone de saisie, erreur */
+.champ {
+  display: grid;
+  gap: 8px;
+}
+
+.champ label {
+  font-family: var(--police-titres);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.champ__option {
+  font-family: var(--police-texte);
+  font-weight: 400;
+  color: var(--texte-leger);
+}
+
+.champ__aide {
+  font-size: 0.875rem;
+  color: var(--texte-leger);
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--bordure-champ);
+  border-radius: 14px;
+  background: var(--blanc);
+  font-size: 1rem;              /* 16 px : évite le zoom automatique sur iPhone */
+}
+
+.champ textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.champ select {
+  padding-right: 44px;
+  appearance: none;
+  background: var(--blanc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center;
+}
+
+.champ input::placeholder,
+.champ textarea::placeholder {
+  color: var(--texte-leger);
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+  border-color: var(--noir);
+}
+
+.champ [aria-invalid="true"] {
+  border-color: var(--erreur);
+}
+
+.champ__erreur {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--erreur);
+}
+
+.formulaire .bouton {
+  justify-self: start;
+}
+
+.formulaire__statut {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.formulaire__statut a {
+  text-decoration: underline;
+  color: var(--orange-texte);
+}
+
+.formulaire__statut:empty {
+  display: none;
+}
+
+/* Coordonnées */
+.contact-infos {
+  display: grid;
+  gap: 16px;
+}
+
+.contact-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px 28px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+}
+
+.contact-info svg {
+  flex: none;
+  color: var(--orange);
+}
+
+.contact-info h3 {
+  margin-bottom: 4px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.contact-info p {
+  color: var(--texte-doux);
+}
+
+.contact-info a {
+  font-weight: 600;
+  color: var(--texte);
+  text-decoration: underline;
+}
+
+.contact-info a:hover {
+  color: var(--orange-texte);
+}
+
+/* Carte Google Maps */
+.carte-google {
+  overflow: hidden;
+  height: 420px;
+  border-radius: var(--rayon-carte);
+  background: var(--gris-pale);
+}
+
+.carte-google iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 960px) {
+  .contact-grille {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .formulaire {
+    padding: 28px 20px;
+  }
+
+  .contact-info {
+    padding: 20px;
+  }
+
+  .carte-google {
+    height: 320px;
+  }
+
+  .formulaire .bouton {
+    justify-self: stretch;
+    justify-content: space-between;
+  }
+}
+
+
+/* ---------- 13. SÉLECTION DES PLATS (ACCUEIL, MENU, CONTACT) ---------- */
+/* Les boutons de sélection sont ajoutés par js/selection.js :
+   sans JavaScript, la carte reste une simple carte lisible. */
+
+/* --- Accueil : bouton sous chaque spécialité --- */
+.carte-plat {
+  display: flex;
+  flex-direction: column;
+}
+
+.bouton-choix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 16px 10px 0;
+  padding: 0 18px;
+  border: 1.5px solid var(--noir);
+  border-radius: var(--rayon-pilule);
+  background: var(--blanc);
+  color: var(--noir);
+  font-family: var(--police-titres);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.carte-plat .bouton-choix {
+  margin-top: auto;            /* les boutons restent alignés en bas des cartes */
+}
+
+.carte-plat__prix {
+  margin-bottom: 16px;
+}
+
+.bouton-choix:hover {
+  border-color: var(--orange-bouton);
+  color: var(--orange-texte);
+}
+
+.bouton-choix[aria-pressed="true"] {
+  border-color: var(--orange-bouton);
+  background: var(--orange-bouton);
+  color: var(--blanc);
+}
+
+.bouton-choix svg {
+  flex: none;
+}
+
+/* Icône « plus » ou « coche » selon l'état */
+.icone-coche { display: none; }
+[aria-pressed="true"] .icone-plus { display: none; }
+[aria-pressed="true"] .icone-coche { display: block; }
+
+/* --- Menu : petit bouton rond au bout de chaque ligne --- */
+.carte-ligne dd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.choix-plat {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1.5px solid var(--bordure-champ);
+  border-radius: 50%;
+  background: var(--blanc);
+  color: var(--noir);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.choix-plat:hover {
+  border-color: var(--orange-bouton);
+  color: var(--orange-texte);
+}
+
+.choix-plat[aria-pressed="true"] {
+  border-color: var(--orange-bouton);
+  background: var(--orange-bouton);
+  color: var(--blanc);
+}
+
+/* Accompagnements sans prix : des pastilles à cocher */
+.carte-suite--choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Sans JavaScript, les accompagnements restent une ligne séparée par des points */
+.carte-suite--choix li:not(:last-child)::after {
+  content: " ·";
+}
+
+.carte-suite--choix.est-interactive li::after {
+  content: none;
+}
+
+.pastille--choix {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.875rem;
+}
+
+.pastille--choix[aria-pressed="true"] {
+  border-color: var(--orange-bouton);
+  background: var(--orange-bouton);
+  color: var(--blanc);
+}
+
+.pastille--choix[aria-pressed="true"]:hover {
+  color: var(--blanc);
+}
+
+@media (max-width: 560px) {
+  .carte-ligne dd {
+    gap: 8px;
+  }
+
+  .choix-plat {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* --- Barre « Ma sélection » qui flotte en bas de l'écran --- */
+.barre-commande {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: calc(100% - 2 * var(--marge-page) - 140px);
+  padding: 8px 8px 8px 24px;
+  border: 1px solid var(--filet-sombre);
+  border-radius: var(--rayon-pilule);
+  background: var(--noir);
+  color: var(--blanc);
+  box-shadow: var(--ombre-douce);
+  transform: translateX(-50%);
+}
+
+.barre-commande__texte {
+  font-family: var(--police-titres);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.barre-commande__vider {
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: var(--texte-clair);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.barre-commande__vider:hover {
+  color: var(--blanc);
+}
+
+.barre-commande :focus-visible {
+  outline-color: var(--blanc);
+}
+
+/* Laisse de la place en bas de page pour ne rien cacher sous la barre */
+body.a-une-selection {
+  padding-bottom: 96px;
+}
+
+@media (max-width: 560px) {
+  .barre-commande {
+    left: var(--marge-page);
+    right: calc(var(--marge-page) + 60px);
+    bottom: 16px;
+    gap: 8px;
+    max-width: none;
+    padding-left: 18px;
+    justify-content: space-between;
+    transform: none;
+  }
+
+  .barre-commande__texte {
+    font-size: 0.875rem;
+  }
+
+  .barre-commande__vider {
+    display: none;
+  }
+
+  .barre-commande .bouton--petit {
+    min-height: 40px;
+    padding: 0 16px;
+  }
+
+  .barre-commande .bouton__fleche {
+    display: none;
+  }
+}
+
+/* --- Contact : plats choisis dans le formulaire --- */
+.selection-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selection-liste__plat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 16px;
+  border-radius: var(--rayon-pilule);
+  background: var(--gris-pale);
+  border: 1px solid var(--bordure);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.selection-liste__retirer {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texte-doux);
+  cursor: pointer;
+}
+
+.selection-liste__retirer:hover {
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+.selection-vide {
+  font-size: 0.9375rem;
+  color: var(--texte-leger);
+}
+
+
+/* ---------- 14. PAGE MENU : CATÉGORIES COLLANTES ---------- */
+.page-entete__aide {
+  max-width: 640px;
+  margin-top: 16px;
+  padding-left: 14px;
+  border-left: 3px solid var(--orange);
+  font-size: 0.9375rem;
+  color: var(--texte-leger);
+}
+
+.ancres-carte {
+  padding: 14px 0;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.ancres-carte .pastilles--navigation {
+  margin: 0;
+}
+
+.pastille--lien[aria-current="true"] {
+  border-color: var(--noir);
+  background: var(--noir);
+  color: var(--blanc);
+}
+
+@media (min-width: 961px) {
+  /* Sur ordinateur, les catégories restent visibles sous l'en-tête pendant le défilement */
+  .ancres-carte {
+    position: sticky;
+    top: var(--hauteur-entete);
+    z-index: 40;
+  }
+
+  .ancres-carte .pastilles--navigation {
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ancres-carte .pastille {
+    flex: none;
+    padding: 7px 15px;
+    font-size: 0.875rem;
+  }
+
+  /* Un lien de catégorie ne doit pas arriver caché sous l'en-tête et la barre */
+  html:has(.ancres-carte) {
+    scroll-padding-top: calc(var(--hauteur-entete) + 88px);
+  }
+}
+
+
+/* ---------- 15. PAGE LE RESTAURANT : L'ÉQUIPE ---------- */
+.membre {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 26px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+}
+
+.membre__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--rayon-image);
+  background: #EFE5DA;
+}
+
+.membre__role {
+  margin: 20px 10px 6px;
+}
+
+.membre__nom {
+  margin: 0 10px 10px;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+
+.membre__texte {
+  margin: 0 10px;
+  font-size: 0.9375rem;
+  color: var(--texte-doux);
+}
+
+
+/* ---------- 16. PAGE CONTACT : CARTES ALIGNÉES SUR LE FORMULAIRE ---------- */
+.contact-info__icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #FDEDE6;         /* orange très pâle derrière l'icône */
+}
+
+@media (min-width: 961px) {
+  /* Les cartes occupent toute la hauteur du formulaire :
+     la première commence en haut du formulaire, la dernière finit en bas */
+  .contact-grille {
+    align-items: stretch;
+  }
+
+  .contact-infos {
+    grid-template-rows: repeat(4, 1fr);
+    gap: 22px;
+  }
+
+  /* Sur ordinateur, chaque carte est plus haute : icône au-dessus, texte en dessous, le tout centré verticalement */
+  .contact-info {
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: 28px 36px;
+  }
+}
+
+.contact-info__detail {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+}
+
+
+/* ---------- 17. BOUTON « REMONTER EN HAUT » ---------- */
+.haut-de-page {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 46;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid var(--blanc);
+  border-radius: 50%;
+  background: var(--orange-bouton);
+  color: var(--blanc);
+  box-shadow: var(--ombre-douce);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.haut-de-page.est-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.haut-de-page:hover {
+  background: var(--noir);
+}
+
+@media (max-width: 560px) {
+  .haut-de-page {
+    right: var(--marge-page);
+    bottom: 16px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+
+/* ---------- 18. ANIMATIONS ---------- */
+/* Toutes les animations sont coupées si le visiteur a demandé
+   à réduire les mouvements dans les réglages de son appareil. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Arrivée du hero : le texte monte doucement, l'image apparaît */
+  @keyframes monter {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes apparaitre {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes glisser-haut {
+    from { opacity: 0; transform: translate(-50%, 24px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  .hero__grille > div:first-child > *,
+  .page-entete__texte > * {
+    animation: monter 0.7s ease both;
+  }
+
+  .hero__grille > div:first-child > :nth-child(2),
+  .page-entete__texte > :nth-child(2) { animation-delay: 0.08s; }
+  .hero__grille > div:first-child > :nth-child(3),
+  .page-entete__texte > :nth-child(3) { animation-delay: 0.16s; }
+  .hero__grille > div:first-child > :nth-child(4),
+  .page-entete__texte > :nth-child(4) { animation-delay: 0.24s; }
+
+  .hero__image,
+  .page-entete__image {
+    animation: apparaitre 0.9s ease 0.15s both;
+  }
+
+  .carte-info {
+    animation: monter 0.7s ease 0.5s both;
+  }
+
+  .carte-info--haut {
+    animation-delay: 0.65s;
+  }
+
+  /* Apparition au défilement (classes ajoutées par js/main.js) */
+  html .a-reveler {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition-delay: var(--delai, 0s);
+  }
+
+  html .a-reveler.est-revele {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Cartes : légère montée au survol */
+  .carte-plat,
+  .avantage,
+  .temoignage,
+  .etape,
+  .membre,
+  .contact-info {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .carte-plat:hover,
+  .avantage:hover,
+  .temoignage:hover,
+  .etape:hover,
+  .membre:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ombre-douce);
+  }
+
+  /* Photos de la galerie : léger zoom au survol */
+  .galerie-photo {
+    overflow: hidden;
+    border-radius: var(--rayon-carte);
+  }
+
+  .galerie-photo img {
+    transition: transform 0.6s ease;
+  }
+
+  .galerie-photo:hover img {
+    transform: scale(1.04);
+  }
+
+  /* Lien de navigation (ordinateur) : le soulignement se dessine au survol */
+  @media (min-width: 961px) {
+    .navigation__lien:not([aria-current="page"]) {
+      background: linear-gradient(var(--orange), var(--orange)) left bottom / 0 2px no-repeat;
+      transition: background-size 0.3s ease, color 0.2s ease;
+    }
+
+    .navigation__lien:not([aria-current="page"]):hover {
+      background-size: 100% 2px;
+    }
+  }
+
+  /* Boutons de sélection : petit rebond quand on choisit un plat */
+  .choix-plat[aria-pressed="true"],
+  .bouton-choix[aria-pressed="true"] {
+    animation: rebond 0.35s ease;
+  }
+
+  @keyframes rebond {
+    50% { transform: scale(1.12); }
+  }
+
+  .bouton-choix[aria-pressed="true"] {
+    animation-name: rebond-doux;
+  }
+
+  @keyframes rebond-doux {
+    50% { transform: scale(1.04); }
+  }
+
+  .barre-commande {
+    animation: glisser-haut 0.4s ease both;
+  }
+
+  .bouton__fleche {
+    transition: transform 0.25s ease;
+  }
+
+  .bouton:hover .bouton__fleche {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 560px) {
+  @keyframes glisser-haut-mobile {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .barre-commande {
+    animation-name: glisser-haut-mobile;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haut-de-page { transition: none; }
+}

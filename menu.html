@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | Coin de Bouffe</title>
+  <meta name="description" content="Découvrez la carte de Coin de Bouffe : plats africains, grillades, brochettes, salades, pâtes, pizzas, shawarma et desserts, avec les prix.">
+  <link rel="icon" href="images/logo/favicon_coin_de_bouffe.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/selection.js" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="entete">
+    <div class="conteneur entete__barre">
+      <button class="burger" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu">
+        <svg class="burger__barres" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="burger__croix" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <a class="entete__logo" href="index.html" aria-label="Coin de Bouffe, accueil">
+        <img src="images/logo/logo-cdb.webp" alt="Logo Coin de Bouffe" width="74" height="72">
+      </a>
+
+      <nav class="navigation" id="navigation" aria-label="Navigation principale">
+        <ul class="navigation__liste">
+          <li><a class="navigation__lien" href="index.html">Accueil</a></li>
+          <li><a class="navigation__lien" href="menu.html" aria-current="page">Menu</a></li>
+          <li><a class="navigation__lien" href="restaurant.html">Le Restaurant</a></li>
+          <li><a class="navigation__lien" href="evenements.html">Événements</a></li>
+          <li><a class="navigation__lien" href="galerie.html">Galerie</a></li>
+          <li><a class="navigation__lien" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="bouton bouton--petit entete__reserver" href="contact.html#formulaire">Réserver
+        <span class="bouton__fleche" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== CONTENU DE LA PAGE ===== -->
+  <main id="contenu">
+
+    <!-- ===== EN-TÊTE DE LA PAGE ===== -->
+    <section class="page-entete">
+      <div class="conteneur page-entete__grille">
+        <div class="page-entete__texte">
+          <p class="etiquette">Menu</p>
+          <h1 class="titre-page">Notre carte</h1>
+          <p class="chapeau">Plats africains, grillades, brochettes, salades, pâtes, pizzas, shawarma et desserts : retrouvez toute notre carte. Tous les prix sont en FCFA.</p>
+          <p class="page-entete__aide" hidden>Sélectionnez vos plats avec le bouton rond placé à côté de chaque prix, puis passez commande en un clic.</p>
+        </div>
+        <div class="page-entete__image">
+          <img src="images/ambiance/hero-menu.webp" alt="Assortiment de plats de la carte Coin de Bouffe" width="1200" height="960" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CATÉGORIES (restent visibles au défilement sur ordinateur) ===== -->
+    <nav class="ancres-carte" aria-label="Catégories de la carte">
+      <div class="conteneur">
+        <ul class="pastilles pastilles--navigation">
+          <li><a class="pastille pastille--lien" href="#plats-africains">Plats africains</a></li>
+          <li><a class="pastille pastille--lien" href="#grillades">Grillades</a></li>
+          <li><a class="pastille pastille--lien" href="#brochettes">Brochettes</a></li>
+          <li><a class="pastille pastille--lien" href="#accompagnements">Accompagnements</a></li>
+          <li><a class="pastille pastille--lien" href="#salades">Salades</a></li>
+          <li><a class="pastille pastille--lien" href="#pates">Pâtes</a></li>
+          <li><a class="pastille pastille--lien" href="#pizzas">Pizzas</a></li>
+          <li><a class="pastille pastille--lien" href="#shawarma">Shawarma</a></li>
+          <li><a class="pastille pastille--lien" href="#desserts">Desserts</a></li>
+          <li><a class="pastille pastille--lien" href="#boissons">Boissons</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Tout ce qui suit repose sur l'image de fond fixe -->
+    <div class="fond-fixe">
+
+      <!-- ===== LA CARTE ===== -->
+      <section class="section section--haut-reduit">
+        <div class="conteneur">
+          <div class="carte-menu">
+          <article class="carte-categorie" aria-labelledby="titre-plats-africains" id="plats-africains">
+            <h2 class="carte-categorie__titre" id="titre-plats-africains">Plats africains</h2>
+            <dl class="carte-liste">
+              <div class="carte-ligne" data-plat="Sauce gbota"><dt>Sauce gbota</dt><dd>2&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Sauce mouton"><dt>Sauce mouton</dt><dd>500 / 1&nbsp;000 / 2&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Sauce graine"><dt>Sauce graine</dt><dd>500 / 1&nbsp;000 / 2&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Sauce tomate"><dt>Sauce tomate</dt><dd>500 / 1&nbsp;000 / 2&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Come"><dt>Come</dt><dd>500 / 1&nbsp;000 / 2&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Atassi"><dt>Atassi</dt><dd>300 / 500 / 1&nbsp;000&nbsp;FCFA</dd></div>
+            </dl>
+          </article>
+          <article class="carte-categorie" aria-labelledby="titre-grillades" id="grillades">
+            <h2 class="carte-categorie__titre" id="titre-grillades">Grillades</h2>
+            <dl class="carte-liste">
+              <div class="carte-ligne" data-plat="Tilapia / carpe"><dt>Tilapia / carpe</dt><dd>2&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Sole / bar"><dt>Sole / bar</dt><dd>2&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Aileron"><dt>Aileron</dt><dd>1&nbsp;500 / 2&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Poulet local"><dt>Poulet local</dt><dd>2&nbsp;000&nbsp;FCFA</dd></div>
+            </dl>
+          </article>
+          <article class="carte-categorie" aria-labelledby="titre-brochettes" id="brochettes">
+            <h2 class="carte-categorie__titre" id="titre-brochettes">Brochettes</h2>
+            <dl class="carte-liste">
+              <div class="carte-ligne" data-plat="Brochettes : Gésier"><dt>Gésier</dt><dd>1&nbsp;500 / 2&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Brochettes : Bœuf"><dt>Bœuf</dt><dd>2&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Brochettes : Poulet"><dt>Poulet</dt><dd>2&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Brochettes : Crevette"><dt>Crevette</dt><dd>2&nbsp;000&nbsp;FCFA</dd></div>
+            </dl>
+          </article>
+          <article class="carte-categorie" aria-labelledby="titre-accompagnements" id="accompagnements">
+            <h2 class="carte-categorie__titre" id="titre-accompagnements">Accompagnements</h2>
+            <dl class="carte-liste">
+              <div class="carte-ligne" data-plat="Accompagnement : Télibo"><dt>Télibo</dt><dd>100&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Accompagnement : Agbélie"><dt>Agbélie</dt><dd>100&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Accompagnement : Venzou"><dt>Venzou</dt><dd>200 / 300 / 500&nbsp;FCFA</dd></div>
+            </dl>
+            <ul class="carte-suite carte-suite--choix" aria-label="Autres accompagnements">
+              <li data-plat="Accompagnement : Riz">Riz</li>
+              <li data-plat="Accompagnement : Aloco">Aloco</li>
+              <li data-plat="Accompagnement : Pomme sautée">Pomme sautée</li>
+              <li data-plat="Accompagnement : Amiwo">Amiwo</li>
+              <li data-plat="Accompagnement : Attiéké">Attiéké</li>
+              <li data-plat="Accompagnement : Couscous">Couscous</li>
+              <li data-plat="Accompagnement : Frites">Frites</li>
+              <li data-plat="Accompagnement : Piron">Piron</li>
+              <li data-plat="Accompagnement : Akassa">Akassa</li>
+            </ul>
+          </article>
+          <article class="carte-categorie" aria-labelledby="titre-salades" id="salades">
+            <h2 class="carte-categorie__titre" id="titre-salades">Salades</h2>
+            <dl class="carte-liste">
+              <div class="carte-ligne" data-plat="Salade simple"><dt>Salade simple</dt><dd>1&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Salade composée"><dt>Salade composée</dt><dd>1&nbsp;500&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Salade du chef"><dt>Salade du chef</dt><dd>2&nbsp;000&nbsp;FCFA</dd></div>
+            </dl>
+          </article>
+          <article class="carte-categorie" aria-labelledby="titre-pates" id="pates">
+            <h2 class="carte-categorie__titre" id="titre-pates">Pâtes</h2>
+            <dl class="carte-liste">
+              <div class="carte-ligne" data-plat="Spaghetti simple"><dt>Spaghetti simple</dt><dd>1&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Spaghetti composé"><dt>Spaghetti composé</dt><dd>1&nbsp;500&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Spaghetti du chef"><dt>Spaghetti du chef</dt><dd>2&nbsp;000&nbsp;FCFA</dd></div>
+            </dl>
+          </article>
+          <article class="carte-categorie" aria-labelledby="titre-pizzas" id="pizzas">
+            <h2 class="carte-categorie__titre" id="titre-pizzas">Pizzas</h2>
+            <dl class="carte-liste">
+              <div class="carte-ligne" data-plat="Pizza mexicaine"><dt>Pizza mexicaine</dt><dd>3&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Pizza reine"><dt>Pizza reine</dt><dd>3&nbsp;000&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Pizza du chef"><dt>Pizza du chef</dt><dd>4&nbsp;000&nbsp;FCFA</dd></div>
+            </dl>
+          </article>
+          <article class="carte-categorie" aria-labelledby="titre-shawarma" id="shawarma">
+            <h2 class="carte-categorie__titre" id="titre-shawarma">Shawarma</h2>
+            <dl class="carte-liste">
+              <div class="carte-ligne" data-plat="Shawarma viande"><dt>Shawarma viande</dt><dd>1&nbsp;000 / 1&nbsp;500&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Shawarma poulet"><dt>Shawarma poulet</dt><dd>2&nbsp;000&nbsp;FCFA</dd></div>
+            </dl>
+          </article>
+          <article class="carte-categorie" aria-labelledby="titre-desserts" id="desserts">
+            <h2 class="carte-categorie__titre" id="titre-desserts">Desserts</h2>
+            <dl class="carte-liste">
+              <div class="carte-ligne" data-plat="Lait caillé"><dt>Lait caillé</dt><dd>500 / 700&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Cake"><dt>Cake</dt><dd>150 / 200&nbsp;FCFA</dd></div>
+              <div class="carte-ligne" data-plat="Salade de fruits"><dt>Salade de fruits</dt><dd>500 / 700&nbsp;FCFA</dd></div>
+            </dl>
+          </article>
+          <article class="carte-categorie" aria-labelledby="titre-boissons" id="boissons">
+            <h2 class="carte-categorie__titre" id="titre-boissons">Boissons</h2>
+            <p class="carte-categorie__texte">Nous proposons aussi des sucreries, des bières et du vin.</p>
+          </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== BANDEAU DE RÉSERVATION ===== -->
+      <section class="section">
+        <div class="conteneur">
+          <div class="bandeau bandeau--menu sombre">
+            <div>
+              <h2 class="bandeau__titre">Envie de goûter ?</h2>
+              <p class="bandeau__texte">Réservez votre table ou passez commande : nous vous rappelons pour confirmer. Livraison possible à Cotonou et à Calavi, aux frais du client.</p>
+            </div>
+            <a class="bouton" href="contact.html#formulaire">Réserver ou commander
+              <span class="bouton__fleche" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied sombre">
+    <div class="conteneur">
+      <div class="pied__grille">
+        <div>
+          <a class="pied__logo" href="index.html" aria-label="Coin de Bouffe, accueil">
+            <img src="images/logo/logo-cdb.webp" alt="Logo Coin de Bouffe" width="120" height="116">
+          </a>
+          <p class="pied__texte">Cuisine africaine, européenne et grillades à Zogbadjè, Abomey-Calavi.</p>
+        </div>
+
+        <nav aria-label="Navigation du pied de page">
+          <h2 class="pied__titre">Navigation</h2>
+          <ul class="pied__liste">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="restaurant.html">Le Restaurant</a></li>
+          <li><a href="evenements.html">Événements</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="pied__titre">Horaires</h2>
+          <ul class="pied__liste">
+            <li>Lundi au dimanche</li>
+            <li>10h – 00h</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="pied__titre">Contact</h2>
+          <ul class="pied__liste">
+            <li><a href="tel:+2290157219312">+229 01 57 21 93 12</a></li>
+            <li>Zogbadjè, Abomey-Calavi</li>
+            <li>Près du C.S Quartier Latin E.M</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pied__legal">
+        <span>© <span data-annee>2026</span> Coin de Bouffe. Tous droits réservés.</span>
+        <span>Développé par <a href="https://www.facebook.com/profile.php?id=61595408524049" target="_blank" rel="noopener noreferrer">Mickaël HOUNMENOU</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
